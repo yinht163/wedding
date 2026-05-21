@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>韋程 & 尹凰｜婚禮邀請函</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream: #f7f3ed; --cream-dark: #ede8df; --cream-mid: #f0ebe2;
+  --deep-brown: #5c4a32; --gold: #b8965a; --gold-light: #d4b07a;
+  --text-dark: #3a2f22; --text-mid: #6b5a45; --text-light: #9a876d; --white: #fffefb;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Noto Serif TC', serif; font-weight: 300; color: var(--text-dark); overflow-x: hidden; }
+
+/* ══ MUSIC MODAL ══ */
+#music-modal {
+  position: fixed; inset: 0; z-index: 99999;
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem;
+  background: rgba(10,6,2,0.35);
+}
+#music-modal-box {
+  background: rgba(247,243,237,0.97);
+  border-radius: 16px;
+  padding: 2.2rem 2rem;
+  max-width: 320px; width: 100%;
+  text-align: center;
+  box-shadow: 0 8px 60px rgba(10,6,2,0.5);
+  display: flex; flex-direction: column; gap: 0.8rem;
+  position: relative; z-index: 100000;
+}
+#music-modal-box p {
+  font-size: 0.95rem; color: var(--text-mid); letter-spacing: 0.06em; line-height: 1.8;
+}
+#music-modal-box small {
+  font-size: 0.78rem; color: var(--text-light); letter-spacing: 0.05em; line-height: 1.7;
+}
+#music-modal-btn {
+  margin-top: 0.5rem;
+  background: #8b7355;
+  color: #fff; border: none; border-radius: 50px;
+  padding: 0.85rem 2rem; font-size: 0.95rem;
+  font-family: 'Noto Serif TC', serif; letter-spacing: 0.12em;
+  cursor: pointer; transition: background 0.2s;
+  width: 100%; position: relative; z-index: 100001;
+}
+#music-modal-btn:hover { background: var(--deep-brown); }
+#fixed-bg {
+  position: fixed; inset: 0; z-index: 0;
+  /* 🖼️ 固定背景照：換成你的照片，建議用一張有空間感的場景照 */
+  background-image: url('images/bg-fixed.jpg');
+  background-size: cover; background-position: center;
+  filter: blur(18px);
+  transform: scale(1.08);
+}
+#fixed-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(20, 14, 8, 0.45);
+}
+
+/* ══ SCROLL CONTAINER ══ */
+#scroll-wrap { position: relative; z-index: 1; }
+
+/* ══ AUDIO BTN ══ */
+#audio-btn {
+  position: fixed; top: 1.2rem; right: 1.2rem; z-index: 999;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(212,176,122,0.7);
+  background: rgba(30,20,10,0.4); backdrop-filter: blur(8px);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: var(--gold-light); transition: background 0.3s;
+}
+#audio-btn:hover { background: rgba(30,20,10,0.6); }
+#audio-btn svg { width: 18px; height: 18px; }
+
+/* ══ NAV DOTS ══ */
+#nav-dots {
+  position: fixed; right: 1.2rem; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 0.6rem; z-index: 100;
+}
+.nav-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(212,176,122,0.5); opacity: 0.5;
+  cursor: pointer; transition: opacity 0.3s, transform 0.3s;
+  border: none; padding: 0;
+}
+.nav-dot.active { opacity: 1; background: var(--gold-light); transform: scale(1.6); }
+@media (max-width: 600px) { #nav-dots { display: none; } }
+
+/* ══ HERO ══ */
+#hero {
+  min-height: 100svh; position: relative;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 3rem 2rem;
+}
+/* Hero 區背景不模糊，用自己的背景照清晰顯示 */
+#hero-bg-clear {
+  position: absolute; inset: 0; z-index: 0;
+  background-image: url('images/hero.jpg');
+  background-size: cover; background-position: center;
+  transition: filter 0.8s ease, transform 0.8s ease;
+}
+#hero-bg-clear::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(20,14,8,0.3) 0%, rgba(20,14,8,0.55) 100%);
+}
+#hero-bg-clear.blurring { filter: blur(16px); transform: scale(1.06); }
+.hero-content { position: relative; z-index: 1; }
+
+.hero-ornament {
+  font-family: 'Cormorant Garamond', serif; font-size: 0.85rem;
+  letter-spacing: 0.4em; color: rgba(255,255,255,0.75); text-transform: uppercase;
+  margin-bottom: 0.8rem; opacity: 0; animation: fadeUp 1s 0.3s ease forwards;
+}
+.hero-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 5vw, 3.8rem); font-weight: 300;
+  line-height: 1; color: #fff; white-space: nowrap;
+  opacity: 0; animation: fadeUp 1s 0.55s ease forwards;
+}
+.hero-names .amp { font-style: italic; color: var(--gold-light); font-size: 0.75em; margin: 0 0.15em; }
+.hero-names-zh {
+  display: block; font-family: 'Noto Serif TC', serif;
+  font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 300;
+  letter-spacing: 0.25em; color: rgba(255,255,255,0.85); margin-top: 0.3rem;
+  opacity: 0; animation: fadeUp 1s 0.75s ease forwards;
+}
+.hero-divider {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 0.8rem auto; width: min(280px, 80%);
+  opacity: 0; animation: fadeUp 1s 0.9s ease forwards;
+}
+.hero-divider::before, .hero-divider::after { content: ''; flex: 1; height: 1px; background: rgba(212,176,122,0.5); }
+.hero-divider-icon { color: var(--gold-light); font-family: 'Cormorant Garamond', serif; }
+.hero-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 3vw, 1.4rem); letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.85);
+  opacity: 0; animation: fadeUp 1s 1.05s ease forwards;
+}
+.hero-venue {
+  margin-top: 0.5rem; font-size: 0.9rem; letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.6);
+  opacity: 0; animation: fadeUp 1s 1.2s ease forwards;
+}
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.5); text-decoration: none; border: none; background: none;
+  opacity: 0; z-index: 1;
+  animation: fadeUp 1s 1.6s ease forwards, bobble 2s 2.6s ease-in-out infinite;
+}
+.hero-scroll span { font-family: 'Cormorant Garamond', serif; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; }
+
+/* ══ CARD SECTIONS ══ */
+/* 所有非hero區塊：內容卡片浮在模糊固定背景上 */
+.card-section {
+  min-height: 100svh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 5rem 2rem;
+}
+
+/* 卡片容器 */
+.card {
+  background: rgba(247,243,237,0.92);
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(212,176,122,0.25);
+  width: 100%; max-width: 640px;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 8px 60px rgba(10,6,2,0.35);
+}
+.card-wide { max-width: 860px; }
+
+.section-tag {
+  font-family: 'Cormorant Garamond', serif; font-size: 0.75rem;
+  letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold);
+  text-align: center; margin-bottom: 1.2rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 300; color: var(--deep-brown); text-align: center;
+  margin-bottom: 2rem; line-height: 1.2;
+}
+.ornament-line {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 0 auto 2rem; width: min(200px, 70%);
+}
+.ornament-line::before, .ornament-line::after { content: ''; flex: 1; height: 1px; background: var(--gold-light); opacity: 0.45; }
+.ornament-line-icon { color: var(--gold-light); font-family: 'Cormorant Garamond', serif; }
+
+/* ══ STORY ══ */
+.intro-lede {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.15rem;
+  font-style: italic; color: var(--gold); line-height: 1.6; margin-bottom: 1.25rem;
+  text-align: center;
+}
+.story-placeholder {
+  font-size: 0.85rem; line-height: 2; color: var(--text-light);
+  font-style: italic; border-left: 2px solid var(--gold-light); padding-left: 1rem;
+}
+
+/* ══ INVITE ══ */
+.invite-inner { text-align: center; }
+.invite-sub {
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+  letter-spacing: 0.2em; color: var(--gold); margin-bottom: 1.5rem; text-transform: uppercase;
+}
+.invite-body { font-size: 0.95rem; line-height: 2.4; color: var(--text-mid); letter-spacing: 0.06em; }
+.invite-detail { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.invite-detail-item {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font-size: 0.82rem; letter-spacing: 0.1em; color: var(--text-light);
+}
+.invite-detail-item svg { width: 13px; height: 13px; opacity: 0.6; flex-shrink: 0; }
+
+/* ══ GALLERY ══ */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+}
+@media (max-width: 600px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+.gallery-grid-item { overflow: hidden; cursor: pointer; }
+.gallery-grid-item img {
+  width: 100%; height: 220px; object-fit: cover; object-position: center top; display: block;
+  transition: transform 0.4s ease;
+}
+.gallery-grid-item:hover img { transform: scale(1.05); }
+.gallery-grid-placeholder {
+  width: 100%; height: 220px; background: var(--cream-dark);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.5rem; color: var(--text-light); font-size: 0.72rem;
+}
+.gallery-grid-placeholder svg { opacity: 0.3; width: 28px; height: 28px; }
+
+/* ══ LIGHTBOX ══ */
+#lightbox {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(15,10,5,0.93);
+  align-items: center; justify-content: center;
+}
+#lightbox.open { display: flex; }
+#lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; display: block; }
+#lightbox-close {
+  position: absolute; top: 1.2rem; right: 1.5rem;
+  font-size: 2rem; color: var(--gold-light); background: none; border: none; cursor: pointer;
+}
+#lightbox-prev, #lightbox-next {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(184,150,90,0.2); border: 1px solid var(--gold-light);
+  color: var(--gold-light); width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.2rem;
+}
+#lightbox-prev { left: 1rem; } #lightbox-next { right: 1rem; }
+
+/* ══ RSVP ══ */
+.rsvp-frame-wrap { width: 100%; border: none; overflow: hidden; }
+.rsvp-frame-wrap iframe { width: 100%; height: 620px; border: none; display: block; }
+
+/* ══ TRANSPORT ══ */
+.transport-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 0.5rem;
+}
+@media (max-width: 600px) { .transport-grid { grid-template-columns: 1fr; } }
+.transport-map { overflow: hidden; height: 280px; }
+.transport-map iframe { width: 100%; height: 100%; border: none; display: block; }
+.transport-info { display: flex; flex-direction: column; gap: 1.2rem; }
+.transport-venue-name {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+  color: var(--deep-brown); line-height: 1.3; text-decoration: none;
+}
+.transport-guide { display: flex; flex-direction: column; gap: 0.9rem; }
+.transport-guide-item { display: flex; gap: 0.6rem; align-items: flex-start; }
+.transport-guide-icon {
+  width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--gold-light);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: var(--gold); margin-top: 0.15rem;
+}
+.transport-guide-icon svg { width: 11px; height: 11px; }
+.transport-guide-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.15rem; font-family: 'Cormorant Garamond', serif; }
+.transport-guide-text { font-size: 0.8rem; line-height: 1.8; color: var(--text-mid); }
+
+/* ══ TIMELINE ══ */
+.timeline-wrap { position: relative; width: min(360px, 100%); margin: 0 auto; }
+.timeline-wrap::before {
+  content: ''; position: absolute; left: 50%; top: 10px; bottom: 10px;
+  width: 1px; background: var(--gold-light); opacity: 0.35; transform: translateX(-50%);
+}
+.timeline-item {
+  display: grid; grid-template-columns: 1fr 20px 1fr;
+  align-items: center; gap: 1rem; padding: 1rem 0;
+}
+.timeline-time {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+  color: var(--deep-brown); text-align: right; letter-spacing: 0.05em;
+}
+.timeline-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  border: 1px solid var(--gold); background: var(--cream); justify-self: center; position: relative; z-index: 1;
+}
+.timeline-label { font-size: 0.9rem; letter-spacing: 0.1em; color: var(--text-mid); }
+
+/* ══ FOOTER ══ */
+#footer {
+  padding: 4rem 2rem; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
+}
+.footer-names {
+  font-family: 'Cormorant Garamond', serif; font-size: clamp(1.4rem, 4vw, 2.4rem);
+  font-weight: 300; color: rgba(255,255,255,0.6); letter-spacing: 0.05em;
+}
+.footer-names .amp { font-style: italic; color: var(--gold-light); }
+.footer-tagline { font-size: 0.85rem; letter-spacing: 0.18em; color: rgba(255,255,255,0.55); }
+.footer-divider { width: 50px; height: 1px; background: var(--gold-light); opacity: 0.4; }
+
+/* ══ 透明區塊（故事、邀請、相簿）══ */
+.card-transparent {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  text-align: center;
+}
+.card-transparent .section-tag { color: rgba(255,255,255,0.7); }
+.card-transparent .section-title { color: #fff; }
+.card-transparent .ornament-line::before,
+.card-transparent .ornament-line::after { background: rgba(255,255,255,0.35); }
+.card-transparent .ornament-line-icon { color: rgba(255,255,255,0.5); }
+.card-transparent .invite-sub { color: rgba(255,255,255,0.75); }
+.card-transparent .invite-body { color: rgba(255,255,255,0.9); line-height: 2.6; }
+.card-transparent .invite-body strong { color: #fff !important; }
+.card-transparent .invite-body em { color: var(--gold-light) !important; }
+.card-transparent .invite-detail-item { color: rgba(255,255,255,0.6); }
+
+.card-transparent .timeline-time { color: #fff; }
+.card-transparent .timeline-label { color: rgba(255,255,255,0.8); }
+.card-transparent .timeline-wrap::before { background: rgba(255,255,255,0.2); }
+.card-transparent .timeline-dot { border-color: rgba(212,176,122,0.7); background: transparent; }
+.story-duo {
+  display: flex; gap: 1.5rem; justify-content: center;
+  margin: 0 auto; width: min(600px, 90vw);
+}
+.story-duo-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+.story-duo-photo {
+  width: 100%; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+}
+.story-duo-photo img {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center top; display: block;
+}
+.story-duo-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.8rem; letter-spacing: 0.35em;
+  color: rgba(255,255,255,0.65); text-transform: uppercase;
+}
+.story-text-block {
+  margin-top: 2rem; max-width: 560px; width: 100%; text-align: center;
+}
+.story-text-placeholder {
+  font-size: 0.85rem; color: rgba(255,255,255,0.45);
+  letter-spacing: 0.08em; font-style: italic;
+}
+
+/* 故事區塊照片 */
+.story-photo-wrap {
+  width: min(340px, 85vw);
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+}
+.story-photo-wrap img {
+  width: 100%; display: block;
+  aspect-ratio: 3/4; object-fit: cover; object-position: center top;
+}
+
+/* ══ GALLERY 單張輪播 ══ */
+.gallery-carousel {
+  width: min(780px, 92vw); margin: 0 auto; position: relative;
+}
+.gallery-carousel-track-outer {
+  overflow: hidden; border-radius: 10px;
+}
+.gallery-carousel-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.gallery-carousel-slide {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gallery-carousel-slide img {
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.45);
+}
+.gallery-carousel-slide .gallery-grid-placeholder {
+  width: 100%; aspect-ratio: 3/4; background: rgba(255,255,255,0.08);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.5rem; color: rgba(255,255,255,0.35); font-size: 0.72rem;
+}
+.gallery-carousel-slide .gallery-grid-placeholder svg { opacity: 0.25; width: 28px; height: 28px; }
+
+/* 左右箭頭 */
+.gallery-carousel-prev,
+.gallery-carousel-next {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(20,14,8,0.45); border: 1px solid rgba(212,176,122,0.5);
+  color: var(--gold-light); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1.2rem; z-index: 2;
+  transition: background 0.2s;
+}
+.gallery-carousel-prev:hover,
+.gallery-carousel-next:hover { background: rgba(20,14,8,0.7); }
+.gallery-carousel-prev { left: -52px; }
+.gallery-carousel-next { right: -52px; }
+@media (max-width: 600px) {
+  .gallery-carousel-prev { left: 6px; }
+  .gallery-carousel-next { right: 6px; }
+}
+
+/* 底部計數 */
+.gallery-carousel-counter {
+  margin-top: 1rem; text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem; letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.5);
+}
+
+/* 相簿區塊 */
+.gallery-grid-transparent {
+  max-width: 860px; width: 100%;
+}
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes bobble {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+</style>
+</head>
+<body>
+
+<!-- 固定模糊背景 -->
+<div id="fixed-bg"></div>
+
+<audio id="bgm" loop preload="auto">
+  <source src="audio/background.mp3" type="audio/mpeg">
+</audio>
+
+<button id="audio-btn" aria-label="背景音樂開關">
+  <!-- 播放中：音符 icon（目前效果） -->
+  <svg id="icon-play" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="display:none">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+  </svg>
+  <!-- 靜音中：音符 + 斜線 -->
+  <svg id="icon-mute" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+    <line x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</button>
+
+<nav id="nav-dots">
+  <button class="nav-dot active" data-target="hero" title="首頁"></button>
+  <button class="nav-dot" data-target="story" title="我們的故事"></button>
+  <button class="nav-dot" data-target="invite" title="婚禮邀請"></button>
+  <button class="nav-dot" data-target="gallery" title="相簿"></button>
+  <button class="nav-dot" data-target="rsvp" title="RSVP"></button>
+  <button class="nav-dot" data-target="timeline" title="當天流程"></button>
+  <button class="nav-dot" data-target="transport" title="交通資訊"></button>
+</nav>
+
+<div id="scroll-wrap">
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div id="hero-bg-clear"></div>
+  <div class="hero-content">
+    <p class="hero-ornament">Wedding Invitation</p>
+    <h1>
+      <span class="hero-names">Wei Cheng <span class="amp">&amp;</span> Yin Huang</span>
+      <span class="hero-names-zh">韋程 &amp; 尹凰</span>
+    </h1>
+    <div class="hero-divider"><span class="hero-divider-icon">♥</span></div>
+    <p class="hero-date">2026 · 09 · 19</p>
+    <p class="hero-venue">台中萊特薇庭 3F 釜宮</p>
+  </div>
+  <a class="hero-scroll" href="#story">
+    <span>scroll</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 9-7-9"/>
+    </svg>
+  </a>
+</section>
+
+<!-- ══ STORY ══ -->
+<section id="story" class="card-section">
+  <div class="card card-transparent reveal">
+    <p class="section-tag">Our Story</p>
+    <h2 class="section-title">我們的故事</h2>
+    <div class="ornament-line"><span class="ornament-line-icon">✦</span></div>
+
+    <!-- 左右兩張照片 -->
+    <div class="story-duo">
+      <div class="story-duo-item">
+        <div class="story-duo-photo">
+          <!-- 🖼️ 新郎照片：換成你的檔名 -->
+          <img src="images/groom.jpg" alt="新郎韋程" onerror="this.style.background='rgba(255,255,255,0.1)'">
+        </div>
+        <p class="story-duo-label">GROOM</p>
+      </div>
+      <div class="story-duo-item">
+        <div class="story-duo-photo">
+          <!-- 🖼️ 新娘照片：換成你的檔名 -->
+          <img src="images/bride.jpg" alt="新娘尹凰" onerror="this.style.background='rgba(255,255,255,0.1)'">
+        </div>
+        <p class="story-duo-label">BRIDE</p>
+      </div>
+    </div>
+
+    <!-- 文字區塊 -->
+    <div class="story-text-block">
+      <!-- ✏️ 故事文字，之後補上 -->
+      <p class="story-text-placeholder">故事文字待補上 ♡</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INVITE ══ -->
+<section id="invite" class="card-section">
+  <div class="card card-transparent reveal">
+    <div class="invite-inner">
+      <p class="section-tag">Invitation</p>
+      <h2 class="section-title">婚禮邀請</h2>
+      <div class="ornament-line"><span class="ornament-line-icon">✦</span></div>
+      <p class="invite-sub">We're Getting Married</p>
+      <p class="invite-body">
+        誠摯邀請<br>
+        陪伴我們走過許多歲月<br>
+        最重要的親人及朋友們<br><br>
+        於 <strong style="color:#fff;font-weight:400;">2026.09.19（六）</strong><br>
+        蒞臨台中萊特薇庭 3F 釜宮<br>
+        與我們一同見證及分享這份喜悅<br><br>
+        <em style="font-family:'Cormorant Garamond',serif;font-size:1.05em;color:var(--gold-light);letter-spacing:0.08em;">好久不見，我們婚禮見！</em>
+      </p>
+      <div class="invite-detail">
+        <div class="invite-detail-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          2026.09.19（六）· 12:00 賓客入席 · 12:30 準時開席
+        </div>
+        <div class="invite-detail-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          台中市 · 萊特薇庭 3F 釜宮
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery" class="card-section">
+  <div class="card card-transparent gallery-grid-transparent reveal">
+    <p class="section-tag">Gallery</p>
+    <h2 class="section-title">婚紗相簿</h2>
+    <div class="ornament-line"><span class="ornament-line-icon">✦</span></div>
+
+    <div class="gallery-carousel">
+      <button class="gallery-carousel-prev" onclick="galMove(-1)">‹</button>
+      <button class="gallery-carousel-next" onclick="galMove(1)">›</button>
+      <div class="gallery-carousel-track-outer">
+        <div class="gallery-carousel-track" id="galTrack">
+          <div class="gallery-carousel-slide"><img src="images/gallery-1.jpg" alt="婚紗照 1" onerror="this.parentElement.innerHTML=galPlaceholder(1)" onclick="openLightbox(0)"></div>
+          <div class="gallery-carousel-slide"><img src="images/gallery-2.jpg" alt="婚紗照 2" onerror="this.parentElement.innerHTML=galPlaceholder(2)" onclick="openLightbox(1)"></div>
+          <div class="gallery-carousel-slide"><img src="images/gallery-3.jpg" alt="婚紗照 3" onerror="this.parentElement.innerHTML=galPlaceholder(3)" onclick="openLightbox(2)"></div>
+          <div class="gallery-carousel-slide"><img src="images/gallery-4.jpg" alt="婚紗照 4" onerror="this.parentElement.innerHTML=galPlaceholder(4)" onclick="openLightbox(3)"></div>
+          <div class="gallery-carousel-slide"><img src="images/gallery-5.jpg" alt="婚紗照 5" onerror="this.parentElement.innerHTML=galPlaceholder(5)" onclick="openLightbox(4)"></div>
+          <div class="gallery-carousel-slide"><img src="images/gallery-6.jpg" alt="婚紗照 6" onerror="this.parentElement.innerHTML=galPlaceholder(6)" onclick="openLightbox(5)"></div>
+          <div class="gallery-carousel-slide"><img src="images/gallery-7.jpg" alt="婚紗照 7" onerror="this.parentElement.innerHTML=galPlaceholder(7)" onclick="openLightbox(6)"></div>
+          <div class="gallery-carousel-slide"><img src="images/gallery-8.jpg" alt="婚紗照 8" onerror="this.parentElement.innerHTML=galPlaceholder(8)" onclick="openLightbox(7)"></div>
+          <div class="gallery-carousel-slide"><img src="images/gallery-9.jpg" alt="婚紗照 9" onerror="this.parentElement.innerHTML=galPlaceholder(9)" onclick="openLightbox(8)"></div>
+        </div>
+      </div>
+      <div class="gallery-carousel-counter" id="galCounter">1 / 9</div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button id="lightbox-prev" onclick="lightboxMove(-1)">‹</button>
+  <img id="lightbox-img" src="" alt="">
+  <button id="lightbox-next" onclick="lightboxMove(1)">›</button>
+</div>
+
+<!-- ══ RSVP ══ -->
+<section id="rsvp" class="card-section">
+  <div class="card card-transparent reveal">
+    <p class="section-tag">RSVP</p>
+    <h2 class="section-title">出席回覆</h2>
+    <div class="ornament-line"><span class="ornament-line-icon">✦</span></div>
+    <p style="text-align:center;margin-bottom:1.2rem;font-size:0.85rem;color:rgba(255,255,255,0.65);letter-spacing:0.1em;">
+      請於 <strong style="color:#fff;font-weight:400;">2026.06.14（日）</strong> 前完成回覆，感謝您 ♡
+    </p>
+    <div class="rsvp-frame-wrap">
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeXmHtwtdYetmqfa4nLDF8xk7bAIm4XowHnL65GSN4rOdEdaA/viewform?embedded=true"
+        title="婚禮 RSVP 出席回覆表單" loading="lazy">載入中…</iframe>
+    </div>
+    <p style="text-align:center;margin-top:1rem;font-size:0.78rem;color:rgba(255,255,255,0.4);letter-spacing:0.08em;">
+      若表單無法顯示，請
+      <a href="https://forms.gle/Ei8MpPqPeKnS5faN6" target="_blank" rel="noopener"
+         style="color:var(--gold-light);text-decoration:none;border-bottom:1px solid rgba(212,176,122,0.4);">點此開啟表單</a>
+    </p>
+  </div>
+</section>
+
+<!-- ══ TIMELINE ══ -->
+<section id="timeline" class="card-section">
+  <div class="card card-transparent reveal">
+    <p class="section-tag">Timeline</p>
+    <h2 class="section-title">當天流程</h2>
+    <div class="ornament-line"><span class="ornament-line-icon">✦</span></div>
+    <div class="timeline-wrap">
+      <div class="timeline-item">
+        <div class="timeline-time">12:00</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-label">賓客入席</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">12:30</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-label">準時開席</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRANSPORT ══ -->
+<section id="transport" class="card-section">
+  <div class="card card-transparent gallery-grid-transparent reveal">
+    <p class="section-tag">Transportation</p>
+    <h2 class="section-title">交通資訊</h2>
+    <div class="ornament-line"><span class="ornament-line-icon">✦</span></div>
+    <div class="transport-grid">
+      <div class="transport-map">
+        <iframe title="台中萊特薇庭"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d931928.9236843359!2d119.476299846875!3d24.159547799999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34693de5c47aa20b%3A0x6cafc8e433579b4b!2z6JCK54m56JaH5bqt!5e0!3m2!1szh-TW!2stw!4v1779337174071!5m2!1szh-TW!2stw"
+          loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="transport-info">
+        <a class="transport-venue-name" href="https://maps.app.goo.gl/" target="_blank" rel="noopener" style="color:#fff;">
+          台中萊特薇庭<br><span style="font-size:0.9rem;color:rgba(255,255,255,0.55);">3F 釜宮</span>
+        </a>
+        <div class="transport-guide">
+          <div class="transport-guide-item">
+            <div class="transport-guide-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 384 512"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg></div>
+            <div>
+              <p class="transport-guide-label">地址</p>
+              <p class="transport-guide-text" style="color:rgba(255,255,255,0.75);">臺中市西屯區龍富路五段 396 號</p>
+            </div>
+          </div>
+          <div class="transport-guide-item">
+            <div class="transport-guide-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 512 512"><path d="M135.2 117.4L109.1 192l293.8 0-26.1-74.6C372.3 104.6 360.2 96 346.6 96L165.4 96c-13.6 0-25.7 8.6-30.2 21.4zM39.6 196.8L74.8 96.3C88.3 57.8 124.6 32 165.4 32l181.2 0c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2l0 144 0 48c0 17.7-14.3 32-32 32l-32 0c-17.7 0-32-14.3-32-32l0-48L96 400l0 48c0 17.7-14.3 32-32 32l-32 0c-17.7 0-32-14.3-32-32l0-48L0 256c0-26.7 16.4-49.6 39.6-59.2zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></svg></div>
+            <div>
+              <p class="transport-guide-label">自行開車</p>
+              <p class="transport-guide-text" style="color:rgba(255,255,255,0.75);">南下：國道一號中港交流道下 → 台灣大道三段 → 右轉黎明路 → 右轉市政南一路 → 右轉龍富路五段<br>北上：國道一號南屯交流道下 → 五權西路二段 → 左轉環中路 → 右轉市政南一路 → 左轉龍富路五段<br>台74線：市政匝道下 → 往市政路方向 → 龍富路五段右轉</p>
+            </div>
+          </div>
+          <div class="transport-guide-item">
+            <div class="transport-guide-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 448 512"><path d="M96 0C43 0 0 43 0 96L0 352c0 48 35.2 87.7 81.1 94.9l-46 46C28.1 499.9 33.1 512 43 512l39.7 0c8.5 0 16.6-3.4 22.6-9.4L160 448l128 0 54.6 54.6c6 6 14.1 9.4 22.6 9.4l39.7 0c10 0 15-12.1 7.9-19.1l-46-46c46-7.1 81.1-46.9 81.1-94.9l0-256c0-53-43-96-96-96L96 0zM64 96c0-17.7 14.3-32 32-32l256 0c17.7 0 32 14.3 32 32l0 96c0 17.7-14.3 32-32 32L96 224c-17.7 0-32-14.3-32-32l0-96zM224 288a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg></div>
+            <div>
+              <p class="transport-guide-label">大眾運輸</p>
+              <p class="transport-guide-text" style="color:rgba(255,255,255,0.75);">台中火車站：搭 29、75、81 號公車 → 黎明國小站下車<br>朝馬轉運站：搭 69 號公車 → 龍潭里（環中路）站下車<br>台中高鐵站：搭接駁車 155 號 → 市政黎明路口站下車</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer id="footer">
+  <div class="footer-names">Wei Cheng <span class="amp">&amp;</span> Yin Huang</div>
+  <div class="footer-divider"></div>
+  <p class="footer-tagline">期待於 2026.09.19 與大家見面 ♡</p>
+
+</footer>
+
+</div><!-- end scroll-wrap -->
+
+<script>
+if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+
+function gridPlaceholder(n){
+  return '<div class="gallery-grid-placeholder"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg><span>gallery-'+n+'.jpg</span></div>';
+}
+
+// ── 共用變數 ──
+var bgm = document.getElementById('bgm');
+var iconPlay = document.getElementById('icon-play');
+var iconMute = document.getElementById('icon-mute');
+var playing = false;
+
+function setPlaying(p) {
+  playing = p;
+  if (p) { bgm.play().catch(function(){}); iconPlay.style.display=''; iconMute.style.display='none'; }
+  else   { bgm.pause(); iconPlay.style.display='none'; iconMute.style.display=''; }
+}
+
+// ── SCROLL REVEAL ──
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+// ── HERO BLUR ──
+var heroBg = document.getElementById('hero-bg-clear');
+var heroEl = document.getElementById('hero');
+function updateHeroBlur(){
+  if(!heroBg || !heroEl) return;
+  var rect = heroEl.getBoundingClientRect();
+  var ratio = 1 - (rect.bottom / heroEl.offsetHeight);
+  heroBg.classList.toggle('blurring', ratio > 0.7);
+}
+window.addEventListener('scroll', updateHeroBlur, { passive: true });
+
+// ── NAV DOTS ──
+var sections = ['hero','story','invite','gallery','rsvp','timeline','transport'];
+var dots = document.querySelectorAll('.nav-dot');
+var sectionEls = sections.map(function(id){ return document.getElementById(id); });
+function updateDots(){
+  var mid = window.scrollY + window.innerHeight / 2;
+  var active = 0;
+  sectionEls.forEach(function(el,i){ if(el && el.offsetTop <= mid) active = i; });
+  dots.forEach(function(d,i){ d.classList.toggle('active', i===active); });
+}
+window.addEventListener('scroll', updateDots, { passive: true });
+dots.forEach(function(dot,i){
+  dot.addEventListener('click', function(){
+    var el = document.getElementById(sections[i]);
+    if(el) el.scrollIntoView({ behavior:'smooth' });
+  });
+});
+
+// ── SMOOTH ANCHOR ──
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var t = document.querySelector(this.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({ behavior:'smooth' }); }
+  });
+});
+
+// ── AUDIO BTN ──
+document.getElementById('audio-btn').addEventListener('click', function(){ setPlaying(!playing); });
+
+// ── GALLERY 單張輪播 ──
+var galIdx = 0;
+var galTotal = 9;
+var galTrack = document.getElementById('galTrack');
+var galCounter = document.getElementById('galCounter');
+
+function galGoTo(i) {
+  galIdx = (i + galTotal) % galTotal;
+  galTrack.style.transform = 'translateX(-' + (galIdx * 100) + '%)';
+  if(galCounter) galCounter.textContent = (galIdx + 1) + ' / ' + galTotal;
+}
+function galMove(dir) { galGoTo(galIdx + dir); }
+
+// Touch 滑動支援
+var galTouchX = null;
+var galOuter = document.querySelector('.gallery-carousel-track-outer');
+if(galOuter){
+  galOuter.addEventListener('touchstart', function(e){ galTouchX = e.touches[0].clientX; }, { passive: true });
+  galOuter.addEventListener('touchend', function(e){
+    if(galTouchX === null) return;
+    var dx = e.changedTouches[0].clientX - galTouchX;
+    if(Math.abs(dx) > 40) galMove(dx < 0 ? 1 : -1);
+    galTouchX = null;
+  }, { passive: true });
+}
+
+function galPlaceholder(n){
+  return '<div class="gallery-grid-placeholder"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg><span>gallery-'+n+'.jpg</span></div>';
+}
+
+// ── LIGHTBOX ──
+var galleryImgs = [
+  'images/gallery-1.jpg','images/gallery-2.jpg','images/gallery-3.jpg',
+  'images/gallery-4.jpg','images/gallery-5.jpg','images/gallery-6.jpg',
+  'images/gallery-7.jpg','images/gallery-8.jpg','images/gallery-9.jpg'
+];
+var lbIdx = 0;
+function openLightbox(i){ lbIdx=i; document.getElementById('lightbox-img').src=galleryImgs[i]; document.getElementById('lightbox').classList.add('open'); }
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+function lightboxMove(dir){ lbIdx=(lbIdx+dir+galleryImgs.length)%galleryImgs.length; document.getElementById('lightbox-img').src=galleryImgs[lbIdx]; }
+document.getElementById('lightbox').addEventListener('click',function(e){ if(e.target===this) closeLightbox(); });
+document.addEventListener('keydown',function(e){
+  if(!document.getElementById('lightbox').classList.contains('open')) return;
+  if(e.key==='Escape') closeLightbox();
+  if(e.key==='ArrowLeft') lightboxMove(-1);
+  if(e.key==='ArrowRight') lightboxMove(1);
+});
+</script>
+
+<!-- ══ 彈窗（放最後確保DOM已載入）══ -->
+<div id="music-modal">
+  <div id="music-modal-box">
+    <p>本頁會播放背景音樂。</p>
+    <small>＊若要關閉音樂，請點選右下角的圖示即可。</small>
+    <button id="music-modal-btn">知道了</button>
+  </div>
+</div>
+
+<script>
+document.getElementById('music-modal-btn').addEventListener('click', function(){
+  document.getElementById('music-modal').style.display = 'none';
+  setPlaying(true);
+});
+</script>
+
+</body>
+</html>
